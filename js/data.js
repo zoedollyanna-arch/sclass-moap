@@ -163,11 +163,43 @@
     'cnn.com', 'speedtest.net', 'wolframalpha.com', 'mercedes-benz.com', 'lichess.org', 'flightradar24.com', 'timeanddate.com',
     'startpage.com', 'search.brave.com', 'mojeek.com'];
 
+  // Passenger screen wallpapers. Photos are free Unsplash-licence pictures served by Lorem Picsum at any size
+  // (https://picsum.photos/id/<id>/<w>/<h>); the gradients are drawn by the page.
+  var WALLPAPERS = [
+    [10, 'Forest Lake'], [11, 'Misty Valley'], [13, 'Shoreline'], [15, 'Waterfall'], [16, 'Open Sea'], [28, 'Green Canopy'],
+    [29, 'Alpine Peaks'], [43, 'City Bridge'], [46, 'Desert Canyon'], [49, 'Santorini'], [53, 'Blue Sky'], [74, 'Skyline Bay'],
+    [77, 'Pier at Dusk'], [110, 'Golden Field'], [124, 'Turquoise Sea'], [128, 'Lake Reeds'], [162, 'Coastline'], [184, 'Dunes at Sunset'],
+    [191, 'Rolling Hills'], [202, 'Forest Road'], [229, 'Foggy Forest'], [231, 'Mountain Ridge'], [235, 'Snow Summit'], [249, 'Bridge at Night'],
+    [257, 'Canal City'], [287, 'Green Hills'], [289, 'Autumn Tree'], [296, 'Winter Peaks'], [299, 'Skyscrapers'], [314, 'Desert Road'],
+    [318, 'Paris'], [320, 'Golden Street']
+  ];
+  var GRADIENTS = [
+    ['ambient', 'Ambient Blue', 'radial-gradient(120% 140% at 15% 110%, #2f6bff 0%, rgba(47,107,255,.25) 35%, transparent 60%), radial-gradient(90% 120% at 100% 0%, #11204d 0%, transparent 60%), #04060c'],
+    ['midnight', 'Midnight', 'linear-gradient(160deg, #0b1a4a 0%, #050914 55%, #000 100%)'],
+    ['aurora', 'Aurora', 'radial-gradient(80% 120% at 20% 100%, rgba(32,212,124,.55), transparent 60%), radial-gradient(70% 110% at 80% 0%, rgba(154,82,255,.55), transparent 60%), linear-gradient(180deg, #050816, #0a1020)'],
+    ['sunset', 'Sunset Glow', 'linear-gradient(180deg, #1b1033 0%, #6b2459 40%, #ff6a3d 80%, #ffc247 100%)'],
+    ['graphite', 'Graphite', 'radial-gradient(100% 120% at 50% 0%, #3a3c42 0%, #1a1b1e 60%, #0d0e10 100%)'],
+    ['rose', 'Rose Gold', 'linear-gradient(135deg, #2b1a1f 0%, #8a5560 45%, #e8b4a0 100%)']
+  ];
+  // World clock choices. Second Life Time (SLT) is Pacific time.
+  var ZONES = [
+    ['SLT', 'America/Los_Angeles'], ['New York', 'America/New_York'], ['Chicago', 'America/Chicago'], ['Denver', 'America/Denver'],
+    ['Los Angeles', 'America/Los_Angeles'], ['Anchorage', 'America/Anchorage'], ['Honolulu', 'Pacific/Honolulu'], ['Toronto', 'America/Toronto'],
+    ['Mexico City', 'America/Mexico_City'], ['São Paulo', 'America/Sao_Paulo'], ['Buenos Aires', 'America/Argentina/Buenos_Aires'],
+    ['London', 'Europe/London'], ['Dublin', 'Europe/Dublin'], ['Lisbon', 'Europe/Lisbon'], ['Paris', 'Europe/Paris'], ['Berlin', 'Europe/Berlin'],
+    ['Madrid', 'Europe/Madrid'], ['Rome', 'Europe/Rome'], ['Amsterdam', 'Europe/Amsterdam'], ['Stockholm', 'Europe/Stockholm'],
+    ['Athens', 'Europe/Athens'], ['Istanbul', 'Europe/Istanbul'], ['Moscow', 'Europe/Moscow'], ['Cairo', 'Africa/Cairo'],
+    ['Johannesburg', 'Africa/Johannesburg'], ['Lagos', 'Africa/Lagos'], ['Dubai', 'Asia/Dubai'], ['Mumbai', 'Asia/Kolkata'],
+    ['Bangkok', 'Asia/Bangkok'], ['Singapore', 'Asia/Singapore'], ['Hong Kong', 'Asia/Hong_Kong'], ['Tokyo', 'Asia/Tokyo'],
+    ['Seoul', 'Asia/Seoul'], ['Sydney', 'Australia/Sydney'], ['Auckland', 'Pacific/Auckland']
+  ];
+
   window.SCLASS_DATA = {
     CATEGORIES: CATEGORIES, CURATED: CURATED, AMBIENT: AMBIENT, YT_PICKS: YT_PICKS,
     WEB_SEARCH: WEB_SEARCH, WEB_TILES: WEB_TILES, WEB_BLOCKED: WEB_BLOCKED,
+    WALLPAPERS: WALLPAPERS, GRADIENTS: GRADIENTS, ZONES: ZONES,
     THEMES: ['dark', 'light', 'midnight', 'graphite'],
     RB_HOSTS: ['https://de1.api.radio-browser.info', 'https://de2.api.radio-browser.info', 'https://all.api.radio-browser.info'],
-    VERSION: '1.0.0'
+    VERSION: '1.2.0'
   };
 })();

@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body class="theme-dark">
+<div id="wall" hidden></div>
 <div id="app">
   <header id="status">
     <div class="brand"><span class="brand-mark"></span><span>S-CLASS</span></div>
@@ -28,7 +29,9 @@
     <button type="button" data-go="home"><span data-ico="home"></span><span data-i18n="nav.home"></span></button>
     <button type="button" data-go="radio"><span data-ico="radio"></span><span data-i18n="nav.radio"></span></button>
     <button type="button" data-go="youtube"><span data-ico="yt"></span><span data-i18n="nav.youtube"></span></button>
+    <button type="button" data-go="tv"><span data-ico="tv"></span><span data-i18n="nav.tv"></span></button>
     <button type="button" data-go="browser"><span data-ico="globe"></span><span data-i18n="nav.browser"></span></button>
+    <button type="button" data-go="apps"><span data-ico="apps"></span><span data-i18n="nav.apps"></span></button>
     <button type="button" data-go="lights"><span data-ico="bulb"></span><span data-i18n="nav.lights"></span></button>
     <button type="button" data-go="vehicle"><span data-ico="car"></span><span data-i18n="nav.vehicle"></span></button>
     <button type="button" data-go="settings"><span data-ico="sliders"></span><span data-i18n="nav.settings"></span></button>
@@ -42,7 +45,7 @@
           <div class="hero-greet" id="hGreet"></div>
           <div class="hero-clock" id="hClock"></div>
           <div class="hero-date" id="hDate"></div>
-          <div class="hero-tag"><span class="pill" id="hScreen"></span></div>
+          <div class="hero-tag"><span class="pill" id="hScreen"></span><button type="button" class="hero-wx" id="hWx" data-go="weather" hidden></button></div>
         </div>
         <div class="card now">
           <div class="now-art logo" id="nowArt"></div>
@@ -173,6 +176,149 @@
         <div class="web-hint" id="wHint"><span data-ico="info"></span><span data-i18n="web.hint"></span>
           <button type="button" class="btn" id="wHintOut" data-i18n="web.out"></button></div>
       </div>
+    </section>
+
+    <!-- APPS -->
+    <section class="page scroll" id="page-apps">
+      <div class="apps-grid" id="appsGrid"></div>
+    </section>
+
+    <!-- LIVE TV -->
+    <section class="page" id="page-tv">
+      <div class="tv-grid">
+        <div class="tv-left">
+          <div class="tv-frame" id="tvFrame">
+            <video id="tvVideo" playsinline></video>
+            <div class="tv-empty" id="tvEmpty"><span data-ico="tv"></span><p data-i18n="tv.empty"></p></div>
+            <div class="tv-load" id="tvLoad" hidden><i></i></div>
+            <button type="button" class="btn-round tv-exit" id="tvExit" data-ico="shrink" aria-label="Exit full screen"></button>
+          </div>
+          <div class="yt-ctrl tv-ctrl">
+            <div class="logo" id="tvLogo"></div>
+            <div class="tv-title"><b id="tvName"></b><small id="tvCat"></small></div>
+            <button type="button" class="btn-round" id="tvPrev" data-ico="back" aria-label="Previous channel"></button>
+            <button type="button" class="btn-round big" id="tvPlay" data-ico="play" aria-label="Play or pause"></button>
+            <button type="button" class="btn-round" id="tvNext" data-ico="fwd" aria-label="Next channel"></button>
+            <button type="button" class="btn-round" id="tvStop" data-ico="stop" aria-label="Stop"></button>
+            <button type="button" class="btn-round" id="tvFull" data-ico="full" aria-label="Full screen"></button>
+            <div class="vol"><span data-ico="vol"></span><input type="range" class="volr" min="0" max="100" aria-label="Volume"></div>
+          </div>
+        </div>
+        <div class="tv-right">
+          <form class="search" id="tvForm" autocomplete="off">
+            <span data-ico="search"></span>
+            <input id="tvQ" data-i18n-ph="tv.searchph" spellcheck="false">
+          </form>
+          <div class="chips" id="tvCats"></div>
+          <div class="mini-list scroll" id="tvList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEATHER -->
+    <section class="page" id="page-weather">
+      <div class="wx-grid">
+        <div class="card wx-now">
+          <div class="wx-place"><span data-ico="pin"></span><b id="wxCity"></b><small id="wxUpd"></small></div>
+          <div class="wx-main"><div class="wx-icon" id="wxIcon"></div><div class="wx-temp" id="wxTemp">--°</div></div>
+          <div class="wx-cond" id="wxCond"></div>
+          <div class="wx-hilo" id="wxHiLo"></div>
+          <div class="wx-stats" id="wxStats"></div>
+        </div>
+        <div class="wx-side">
+          <div class="wx-top">
+            <form class="search" id="wxForm" autocomplete="off">
+              <span data-ico="search"></span>
+              <input id="wxQ" data-i18n-ph="wx.searchph" spellcheck="false">
+              <button type="submit" class="btn primary" data-i18n="radio.search"></button>
+            </form>
+            <div class="seg wx-units" id="wxUnits"><button type="button" data-u="c">°C</button><button type="button" data-u="f">°F</button></div>
+          </div>
+          <div class="wx-results" id="wxResults" hidden></div>
+          <div class="chips" id="wxPlaces"></div>
+          <div class="card wx-hours"><div class="card-h" data-i18n="wx.hours"></div><div class="wx-hourly" id="wxHourly"></div></div>
+          <div class="card wx-days"><div class="card-h" data-i18n="wx.days"></div><div class="wx-daily" id="wxDaily"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOCK -->
+    <section class="page" id="page-clock">
+      <div class="clk-grid">
+        <div class="card clk-main">
+          <svg class="clk-face" id="clkFace" viewBox="0 0 200 200" aria-hidden="true"></svg>
+          <div class="clk-digital" id="clkTime"></div>
+          <div class="clk-date" id="clkDate"></div>
+          <div class="clk-slt"><span>SLT</span><b id="clkSlt"></b></div>
+        </div>
+        <div class="clk-side">
+          <div class="seg" id="clkTabs">
+            <button type="button" data-tab="world"><span data-ico="globe"></span><span data-i18n="clk.world"></span></button>
+            <button type="button" data-tab="sw"><span data-ico="clock"></span><span data-i18n="clk.stopwatch"></span></button>
+            <button type="button" data-tab="timer"><span data-ico="timer"></span><span data-i18n="clk.timer"></span></button>
+          </div>
+          <div class="card clk-pane" id="clkWorld">
+            <div class="mini-list scroll" id="clkCities"></div>
+            <div class="clk-add" id="clkAddBox" hidden><div class="chips scroll" id="clkZones"></div></div>
+            <button type="button" class="btn" id="clkAdd" data-i18n="clk.add"></button>
+          </div>
+          <div class="card clk-pane" id="clkSw" hidden>
+            <div class="clk-big" id="swTime">00:00.00</div>
+            <div class="clk-btns">
+              <button type="button" class="btn primary big" id="swStart" data-i18n="clk.start"></button>
+              <button type="button" class="btn big" id="swLap" data-i18n="clk.lap"></button>
+            </div>
+            <div class="mini-list scroll clk-laps" id="swLaps"></div>
+          </div>
+          <div class="card clk-pane" id="clkTimer" hidden>
+            <div class="clk-big" id="tmTime">05:00</div>
+            <div class="chips clk-presets" id="tmPresets"></div>
+            <div class="clk-btns">
+              <button type="button" class="btn big" id="tmMinus">−1 min</button>
+              <button type="button" class="btn primary big" id="tmStart" data-i18n="clk.start"></button>
+              <button type="button" class="btn big" id="tmPlus">+1 min</button>
+              <button type="button" class="btn big" id="tmReset" data-i18n="clk.reset"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAMES -->
+    <section class="page" id="page-games">
+      <div class="gm-home scroll" id="gmHome"></div>
+      <div class="gm-play" id="gmPlay" hidden>
+        <div class="gm-bar">
+          <button type="button" class="btn-round" id="gmBack" data-ico="back" aria-label="All games"></button>
+          <b id="gmTitle"></b>
+          <span class="gm-score" id="gmScore"></span>
+          <span class="sp"></span>
+          <span class="gm-best" id="gmBest"></span>
+          <button type="button" class="btn primary" id="gmNew" data-i18n="gm.new"></button>
+        </div>
+        <div class="gm-stage" id="gmStage"></div>
+      </div>
+    </section>
+
+    <!-- WALLPAPER (main screen picks what the passenger screen shows) -->
+    <section class="page scroll" id="page-wallpaper">
+      <div class="wp-top">
+        <div class="wp-preview" id="wpPreview"><span class="wp-tag" data-i18n="wp.tag"></span></div>
+        <div class="wp-actions">
+          <div class="card-h" data-i18n="wp.title"></div>
+          <p class="wp-help" data-i18n="wp.help"></p>
+          <button type="button" class="btn primary wp-up" id="wpUpload"><span data-ico="upload"></span><span id="wpUpLabel"></span></button>
+          <input type="file" id="wpFile" accept="image/*" hidden>
+          <form class="search" id="wpLinkForm" autocomplete="off">
+            <span data-ico="link"></span>
+            <input id="wpLink" data-i18n-ph="wp.linkph" spellcheck="false">
+            <button type="submit" class="btn primary" data-i18n="wp.use"></button>
+          </form>
+          <small class="wp-note" id="wpNote"></small>
+        </div>
+      </div>
+      <div class="card-h" data-i18n="wp.gallery"></div>
+      <div class="wp-grid" id="wpGrid"></div>
     </section>
 
     <!-- LIGHTS -->
@@ -309,6 +455,11 @@
 <audio id="audio" preload="none"></audio>
 <script src="js/data.js"></script>
 <script src="js/i18n.js"></script>
+<script src="js/tv-data.js"></script>
+<script src="js/weather.js"></script>
+<script src="js/clock.js"></script>
+<script src="js/games.js"></script>
+<script src="js/wallpaper.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

@@ -9,6 +9,8 @@
 //      1. GET <cb>?s=<seq>&i=<instance>&sc=<screen>&k=<token>&c=<cmd>&a=<arg>
 //      2. the page's URL hash (#s=..&i=..&c=..&a=..&h=<last 3>), read from PRIM_MEDIA_CURRENT_URL
 //  - "set" commands (name, theme, accent) are saved in linkset data and every screen is reloaded with them.
+//  - "set" wallpaper:<p:id | g:id | u:https://...> (picked on the main screen) is saved and only the passenger
+//    screen, which shows nothing but the wallpaper, is reloaded with it.
 //  - "web" open:<url> (from the screen's Browser, for sites that refuse to show inside it) posts the link in
 //    local chat to everyone seated on the car (the owner if nobody sits), so they can open it in the viewer.
 //  - Everything else goes to the car's other scripts as
@@ -35,6 +37,8 @@ float   POLL           = 0.5;                      // seconds between reads of e
 float   REBUILD_DELAY  = 2.0;                      // wait after a settings change before reloading the screens
 float   URL_REFRESH_DELAY = 8.0;                   // after a region change, wait this long before reloading with the new link
 integer DEBUG          = FALSE;                    // TRUE: tells the owner every command it relays
+string  IMGBB_KEY      = "";                       // optional free api.imgbb.com key: wallpapers uploaded from a computer
+                                                   // are then hosted there and show for everyone, not only the uploader
 // Screen prims: name (matched ignoring case, spaces and _), screen id for the page, width px, height px
 list SCREENS = [
     "MOAP_Main",      "main",      1920, 1080,
@@ -58,6 +62,7 @@ float   gRebuildAt;     // llGetTime() when the screens should be (re)loaded, 0 
 float   gUrlRetryAt;    // llGetTime() when to ask for a URL again, 0 = no retry pending
 integer gStarting;      // TRUE until the first load after start or rez
 float   gWebAt;         // llGetTime() of the last "web" link post (throttle)
+float   gWallAt;        // llGetTime() when to reload the passenger screen with a new wallpaper, 0 = nothing pending
 
 string norm(string s)
 {
@@ -126,6 +131,12 @@ string pageUrl(integer s)
     u += "&name=" + llEscapeURL(name) + "&theme=" + theme() + "&accent=" + llEscapeURL(accent());
     if (LANG != "") u += "&lang=" + LANG;
     if (name == "" && gOwnerName != "") u += "&owner=" + llEscapeURL(gOwnerName);
+    if (llList2String(SCREENS, s * 4 + 1) == "passenger")
+    {
+        string wp = llLinksetDataRead("moap_wallpaper");
+        if (wp != "") u += "&wp=" + llEscapeURL(wp) + "&wpt=" + llLinksetDataRead("moap_wallpaper_t");
+    }
+    else if (IMGBB_KEY != "") u += "&ik=" + llEscapeURL(IMGBB_KEY);
     return u;
 }
 
@@ -310,6 +321,18 @@ doCommand(string c, string a)
             v = llToLower(v);
             if (llGetSubString(v, 0, 0) != "#") v = "#" + v;
             llLinksetDataWrite("moap_accent", v);
+        }
+        else if (k == "wallpaper")
+        {
+            string w = llStringTrim(llUnescapeURL(v), STRING_TRIM);
+            string kind = llGetSubString(w, 0, 1);
+            if (llStringLength(w) > 300 || llStringLength(w) < 3) return;
+            if (kind != "p:" && kind != "g:" && llSubStringIndex(w, "u:https://") != 0) return;
+            llLinksetDataWrite("moap_wallpaper", w);
+            llLinksetDataWrite("moap_wallpaper_t", (string)llGetUnixTime());
+            if (DEBUG) llOwnerSay("passenger wallpaper = " + w);
+            gWallAt = llGetTime() + 1.0;   // reload only the passenger screen
+            return;
         }
         else return;
         if (DEBUG) llOwnerSay("screen setting " + k + " = " + llLinksetDataRead("moap_" + k));
@@ -512,6 +535,12 @@ default
         poll();
         float now = llGetTime();
         if (gRebuildAt > 0.0 && now >= gRebuildAt) rebuild();
+        else if (gWallAt > 0.0 && now >= gWallAt)
+        {
+            gWallAt = 0.0;
+            integer i = llListFindList(SCREENS, ["passenger"]);
+            if (i != -1) applyScreen(i / 4);
+        }
         if (gUrlRetryAt > 0.0 && now >= gUrlRetryAt && gCb == "") requestUrl();
     }
 
@@ -538,8 +567,10 @@ default
             llLinksetDataDelete("moap_name");
             llLinksetDataDelete("moap_theme");
             llLinksetDataDelete("moap_accent");
+            llLinksetDataDelete("moap_wallpaper");
+            llLinksetDataDelete("moap_wallpaper_t");
             rebuild();
-            llOwnerSay("Screen name, theme and accent reset.");
+            llOwnerSay("Screen name, theme, accent and passenger wallpaper reset.");
         }
         else llOwnerSay("Screens: status | reload | url | reset");
     }
