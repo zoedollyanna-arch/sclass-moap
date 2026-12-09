@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- YouTube refuses embeds that arrive without a referrer (error 153), so send the page origin. -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S-Class</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body class="theme-dark">
+<div id="app">
+  <header id="status">
+    <div class="brand"><span class="brand-mark"></span><span>S-CLASS</span></div>
+    <button id="stNow" class="st-now idle" type="button">
+      <span class="eq"><i></i><i></i><i></i><i></i></span>
+      <span class="st-now-t" id="stNowT"></span>
+      <span class="st-now-btn" id="stNowIco" data-ico="play"></span>
+    </button>
+    <div class="st-right">
+      <span class="pill" id="stPill"></span>
+      <span class="st-screen" id="stScreen"></span>
+      <span class="st-clock" id="stClock">--:--</span>
+    </div>
+  </header>
+
+  <nav id="rail">
+    <button type="button" data-go="home"><span data-ico="home"></span><span data-i18n="nav.home"></span></button>
+    <button type="button" data-go="radio"><span data-ico="radio"></span><span data-i18n="nav.radio"></span></button>
+    <button type="button" data-go="youtube"><span data-ico="yt"></span><span data-i18n="nav.youtube"></span></button>
+    <button type="button" data-go="browser"><span data-ico="globe"></span><span data-i18n="nav.browser"></span></button>
+    <button type="button" data-go="lights"><span data-ico="bulb"></span><span data-i18n="nav.lights"></span></button>
+    <button type="button" data-go="vehicle"><span data-ico="car"></span><span data-i18n="nav.vehicle"></span></button>
+    <button type="button" data-go="settings"><span data-ico="sliders"></span><span data-i18n="nav.settings"></span></button>
+  </nav>
+
+  <main id="view">
+    <!-- HOME -->
+    <section class="page" id="page-home">
+      <div class="home-grid">
+        <div class="card hero">
+          <div class="hero-greet" id="hGreet"></div>
+          <div class="hero-clock" id="hClock"></div>
+          <div class="hero-date" id="hDate"></div>
+          <div class="hero-tag"><span class="pill" id="hScreen"></span></div>
+        </div>
+        <div class="card now">
+          <div class="now-art logo" id="nowArt"></div>
+          <div class="now-body">
+            <div class="now-kind"><span class="eq"><i></i><i></i><i></i><i></i><i></i></span><span id="nowKind"></span></div>
+            <div class="now-title" id="nowTitle"></div>
+            <div class="now-sub" id="nowSub"></div>
+            <div class="now-ctrl">
+              <button type="button" class="btn-round big" id="nowPlay" data-ico="play" aria-label="Play or pause"></button>
+              <button type="button" class="btn-round" id="nowStop" data-ico="stop" aria-label="Stop"></button>
+              <div class="vol"><span data-ico="vol"></span><input type="range" class="volr" min="0" max="100" aria-label="Volume"></div>
+            </div>
+          </div>
+        </div>
+        <div class="card quick">
+          <div class="card-h" data-i18n="home.quick"></div>
+          <div class="qgrid">
+            <button type="button" class="qtile" id="qMy"><span data-ico="bulb"></span><b data-i18n="q.mylight"></b><small id="qMyS"></small></button>
+            <button type="button" class="qtile" id="qAmb"><span class="amb-dot"></span><span data-ico="amb"></span><b data-i18n="q.ambient"></b><small id="qAmbS"></small></button>
+            <button type="button" class="qtile" id="qOff"><span data-ico="power"></span><b data-i18n="q.alloff"></b><small data-i18n="lights.reading"></small></button>
+            <button type="button" class="qtile" id="qRoof"><span data-ico="sunroof"></span><b data-i18n="q.sunroof"></b><small data-i18n="veh.toggle"></small></button>
+            <button type="button" class="qtile" data-go="vehicle"><span data-ico="door"></span><b data-i18n="q.doors"></b><small data-i18n="nav.vehicle"></small></button>
+            <button type="button" class="qtile" data-go="radio"><span data-ico="radio"></span><b data-i18n="q.radio"></b><small data-i18n="radio.categories"></small></button>
+          </div>
+        </div>
+        <div class="card favs">
+          <div class="card-h" id="hFavH"></div>
+          <div class="mini-list scroll" id="hFavs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RADIO -->
+    <section class="page" id="page-radio">
+      <div class="radio-grid">
+        <div class="cats scroll" id="rCats"></div>
+        <div class="rmain">
+          <form class="search" id="rForm" autocomplete="off">
+            <span data-ico="search"></span>
+            <input id="rQ" data-i18n-ph="radio.searchph" enterkeyhint="search" spellcheck="false">
+            <button type="submit" class="btn primary" data-i18n="radio.search"></button>
+          </form>
+          <div class="rlist scroll" id="rList"></div>
+        </div>
+        <div class="player" id="rPlayer">
+          <div class="logo" id="pLogo"></div>
+          <div class="p-txt"><b id="pName"></b><small id="pMeta"></small></div>
+          <button type="button" class="fav btn-round" id="pFav" data-ico="heart" aria-label="Favourite"></button>
+          <button type="button" class="btn-round big" id="pPlay" data-ico="play" aria-label="Play or pause"></button>
+          <button type="button" class="btn-round" id="pStop" data-ico="stop" aria-label="Stop"></button>
+          <div class="vol"><span data-ico="vol"></span><input type="range" class="volr" min="0" max="100" aria-label="Volume"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- YOUTUBE -->
+    <section class="page" id="page-youtube">
+      <div class="yt-grid">
+        <div class="yt-left">
+          <div class="yt-frame" id="ytFrame">
+            <div class="yt-empty" id="ytEmpty"><span data-ico="yt"></span><p data-i18n="yt.empty"></p></div>
+            <div id="ytHost"></div>
+          </div>
+          <div class="yt-ctrl">
+            <div class="yt-title" id="ytTitle"></div>
+            <button type="button" class="btn-round big" id="ytPlay" data-ico="play" aria-label="Play or pause"></button>
+            <button type="button" class="btn-round" id="ytStop" data-ico="stop" aria-label="Stop"></button>
+            <div class="vol"><span data-ico="vol"></span><input type="range" class="volr" min="0" max="100" aria-label="Volume"></div>
+          </div>
+        </div>
+        <div class="yt-right">
+          <form class="search" id="ytForm" autocomplete="off">
+            <span data-ico="link"></span>
+            <input id="ytQ" data-i18n-ph="yt.placeholder" spellcheck="false">
+            <button type="submit" class="btn primary" data-i18n="yt.play"></button>
+          </form>
+          <div class="seg" id="ytTabs">
+            <button type="button" data-tab="recent" data-i18n="yt.recent"></button>
+            <button type="button" data-tab="picks" data-i18n="yt.picks"></button>
+          </div>
+          <div class="mini-list scroll" id="ytList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BROWSER -->
+    <section class="page" id="page-browser">
+      <div class="web">
+        <div class="web-bar">
+          <button type="button" class="btn-round" id="wBack" data-ico="back" aria-label="Back"></button>
+          <button type="button" class="btn-round" id="wFwd" data-ico="fwd" aria-label="Forward"></button>
+          <button type="button" class="btn-round" id="wReload" data-ico="reload" aria-label="Reload"></button>
+          <button type="button" class="btn-round" id="wHome" data-ico="home" aria-label="Start page"></button>
+          <form class="search" id="wForm" autocomplete="off">
+            <span data-ico="globe" id="wFormIco"></span>
+            <input id="wQ" data-i18n-ph="web.ph" enterkeyhint="go" spellcheck="false" autocapitalize="off">
+            <button type="submit" class="btn primary" data-i18n="web.go"></button>
+          </form>
+          <button type="button" class="btn-round web-zoom" id="wZoom" aria-label="Zoom"><b id="wZoomV">125%</b></button>
+          <button type="button" class="btn-round fav" id="wStar" data-ico="star" aria-label="Bookmark"></button>
+          <button type="button" class="btn-round" id="wOut" data-ico="out" aria-label="Send link to chat"></button>
+        </div>
+        <div class="web-view">
+          <div class="web-start scroll" id="wStart">
+            <div class="seg web-eng" id="wEng">
+              <button type="button" data-eng="web"><span data-ico="search"></span><span data-i18n="web.web"></span></button>
+              <button type="button" data-eng="maps"><span data-ico="pin"></span><span data-i18n="web.maps"></span></button>
+              <button type="button" data-eng="wiki"><span data-ico="book"></span><span data-i18n="web.wiki"></span></button>
+            </div>
+            <div class="card-h" data-i18n="web.quick"></div>
+            <div class="web-tiles" id="wTiles"></div>
+            <div class="web-cols">
+              <div><div class="card-h" data-i18n="web.bookmarks"></div><div class="mini-list" id="wMarks"></div></div>
+              <div><div class="card-h" data-i18n="web.recent"></div><div class="mini-list" id="wRecent"></div></div>
+            </div>
+          </div>
+          <div class="web-blocked" id="wBlocked" hidden>
+            <span data-ico="globe"></span>
+            <b data-i18n="web.blockedT"></b>
+            <p id="wBlockedHost"></p>
+            <button type="button" class="btn primary" id="wBlockedOut" data-i18n="web.out"></button>
+          </div>
+          <iframe id="wFrame" title="Browser" hidden
+            sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-presentation allow-modals"
+            allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+            referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+        <div class="web-hint" id="wHint"><span data-ico="info"></span><span data-i18n="web.hint"></span>
+          <button type="button" class="btn" id="wHintOut" data-i18n="web.out"></button></div>
+      </div>
+    </section>
+
+    <!-- LIGHTS -->
+    <section class="page" id="page-lights">
+      <div class="lights-grid">
+        <div class="card carcard">
+          <div class="card-h" data-i18n="lights.reading"></div>
+          <div class="carmap" id="lMap"></div>
+          <div class="row2">
+            <button type="button" class="btn" id="lAllOn"><span data-ico="bulb"></span><span data-i18n="lights.allon"></span></button>
+            <button type="button" class="btn" id="lAllOff"><span data-ico="power"></span><span data-i18n="lights.alloff"></span></button>
+          </div>
+        </div>
+        <div class="card ambcard" id="ambCard">
+          <div class="card-h"><span data-ico="amb"></span><span data-i18n="lights.ambient"></span><span class="sp"></span><button type="button" class="switch" id="aOn" aria-label="Ambient lighting"></button></div>
+          <div class="swatches" id="aSw"></div>
+          <div class="picker-row">
+            <div class="picker" id="aPick"></div>
+            <div class="amb-preview"><div class="amb-dot"></div><b id="aHex"></b><small id="aName"></small></div>
+          </div>
+          <div class="slider-row"><span data-i18n="lights.brightness"></span><input type="range" id="aLvl" min="5" max="100" step="5" aria-label="Brightness"><b id="aLvlV"></b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VEHICLE -->
+    <section class="page" id="page-vehicle">
+      <div class="veh-grid">
+        <div class="card carcard">
+          <div class="card-h" data-i18n="nav.vehicle"></div>
+          <div class="carmap" id="vMap"></div>
+          <div class="hint" data-i18n="veh.tapdoor"></div>
+        </div>
+        <div class="veh-right">
+          <div class="card">
+            <div class="card-h"><span data-ico="door"></span><span data-i18n="veh.doors"></span></div>
+            <div class="btn-grid c3">
+              <button type="button" class="btn" data-door="fl" data-i18n="veh.fl"></button>
+              <button type="button" class="btn" data-door="fr" data-i18n="veh.fr"></button>
+              <button type="button" class="btn primary" data-door="all" data-i18n="veh.all"></button>
+              <button type="button" class="btn" data-door="rl" data-i18n="veh.rl"></button>
+              <button type="button" class="btn" data-door="rr" data-i18n="veh.rr"></button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-h"><span data-ico="sunroof"></span><span data-i18n="veh.sunroof"></span></div>
+            <div class="btn-grid c3">
+              <button type="button" class="btn" data-roof="open" data-i18n="veh.open"></button>
+              <button type="button" class="btn" data-roof="tilt" data-i18n="veh.tilt"></button>
+              <button type="button" class="btn" data-roof="close" data-i18n="veh.close"></button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-h"><span data-ico="visor"></span><span data-i18n="veh.visors"></span></div>
+            <div class="btn-grid c2">
+              <button type="button" class="btn" data-visor="left" data-i18n="veh.left"></button>
+              <button type="button" class="btn" data-visor="right" data-i18n="veh.right"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="page scroll" id="page-settings">
+      <div class="set-grid">
+        <div class="card">
+          <div class="card-h" data-i18n="set.name"></div>
+          <form class="search" id="sNameF" autocomplete="off">
+            <input id="sName" maxlength="32" data-i18n-ph="ob.ph" spellcheck="false">
+            <button type="submit" class="btn primary" data-i18n="set.save"></button>
+          </form>
+          <div class="hint" style="margin-top:.6rem" data-i18n="set.namehint"></div>
+        </div>
+        <div class="card">
+          <div class="card-h" data-i18n="set.lang"></div>
+          <div class="seg" id="sLang"></div>
+        </div>
+        <div class="card wide">
+          <div class="card-h" data-i18n="set.theme"></div>
+          <div class="themes" id="sThemes"></div>
+        </div>
+        <div class="card wide">
+          <div class="card-h" data-i18n="set.accent"></div>
+          <div class="swatches" id="sAcc"></div>
+          <div class="acc-row"><div class="picker" id="sPick"></div></div>
+        </div>
+        <div class="card wide about">
+          <div class="card-h" data-i18n="set.about"></div>
+          <dl>
+            <dt data-i18n="set.screen"></dt><dd id="aScreen"></dd>
+            <dt data-i18n="set.link"></dt><dd id="aLink"></dd>
+            <dt data-i18n="set.version"></dt><dd id="aVer"></dd>
+          </dl>
+          <div class="row2">
+            <button type="button" class="btn" id="sWelcome" data-i18n="set.welcome"></button>
+            <button type="button" class="btn ghost" id="sClear" data-i18n="set.clear"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div class="amb-strip"></div>
+</div>
+
+<!-- First run: "What should we name you?" -->
+<div class="overlay" id="onboard" hidden>
+  <div class="ob-card">
+    <div data-step="1">
+      <div class="ob-hello" data-i18n="ob.hello"></div>
+      <h1 data-i18n="ob.q"></h1>
+      <input class="ob-input" id="obName" maxlength="32" data-i18n-ph="ob.ph" spellcheck="false" autocomplete="off">
+      <div class="ob-actions">
+        <button type="button" class="btn ghost" id="obSkip" data-i18n="ob.skip"></button>
+        <button type="button" class="btn primary" id="obNext" data-i18n="ob.next"></button>
+      </div>
+    </div>
+    <div data-step="2" hidden>
+      <div class="ob-hello" data-i18n="ob.hello"></div>
+      <h1 data-i18n="ob.look"></h1>
+      <div class="themes" id="obThemes"></div>
+      <div class="swatches" id="obAcc"></div>
+      <p class="hint" data-i18n="ob.lookhint"></p>
+      <div class="ob-actions">
+        <button type="button" class="btn ghost" id="obBack" data-i18n="ob.back"></button>
+        <button type="button" class="btn primary" id="obDone" data-i18n="ob.done"></button>
+      </div>
+    </div>
+    <div class="ob-dots"><i></i><i></i></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<audio id="audio" preload="none"></audio>
+<script src="js/data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
